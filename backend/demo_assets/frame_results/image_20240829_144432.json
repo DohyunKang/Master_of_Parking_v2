@@ -1,0 +1,28 @@
+{
+  "frame": "image_20240829_144432.png",
+  "occupied": [
+    {
+      "index": 5,
+      "plate_text": "9235 35유",
+      "ocr_raw": "9235 35유",
+      "conf": 0.718,
+      "box": [
+        233,
+        346,
+        339,
+        376
+      ]
+    }
+  ],
+  "empty": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "raw_counts": {
+    "cars": 1,
+    "plates_detected": 2
+  }
+}

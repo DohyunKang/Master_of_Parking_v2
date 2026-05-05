@@ -1,0 +1,36 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+antenv/
+*.egg-info/
+
+# --- Django ---
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+backend/parking_status/img/      # 운영 카메라가 누적시키는 이미지
+
+# --- Node / Vite ---
+node_modules/
+dist/
+.vite/
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- IDE/OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- 기타 ---
+*.log

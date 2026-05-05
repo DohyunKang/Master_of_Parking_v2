@@ -1,0 +1,60 @@
+# ============================================================
+# GitHub Actions — Azure App Service 자동 배포
+# ------------------------------------------------------------
+# 사전 설정:
+#   1) Azure Portal: App Service 생성 (Linux, Python 3.11)
+#   2) 'Get publish profile' → GitHub Secrets에 AZURE_WEBAPP_PUBLISH_PROFILE 등록
+#   3) Variables/Secrets:
+#       - AZURE_WEBAPP_NAME        (예: master-of-parking)
+#       - DJANGO_SECRET_KEY
+#       - 기타 OAuth 키들
+# ============================================================
+
+name: Deploy to Azure App Service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        working-directory: backend
+        run: |
+          python -m venv antenv
+          source antenv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Collect static
+        working-directory: backend
+        env:
+          DJANGO_DEBUG: 'False'
+          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+        run: |
+          source antenv/bin/activate
+          python manage.py collectstatic --noinput
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: backend

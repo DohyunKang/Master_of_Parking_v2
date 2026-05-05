@@ -1,0 +1,37 @@
+# ============================================================
+# 로컬 풀스택 컨테이너 실행:
+#   docker compose up --build
+# 백엔드:  http://localhost:8000
+# 프론트:  http://localhost:5173
+# ============================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: parking_backend
+    environment:
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "*"
+      DEMO_MODE: "True"
+      RUN_SEED: "1"            # 첫 시작 시 seed_demo --reset 자동 실행
+      CORS_ALLOWED_ORIGINS: "http://localhost:5173,http://localhost"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - parking_db:/app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: parking_frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"   # 호스트 5173 → 컨테이너 80(nginx)
+    restart: unless-stopped
+
+volumes:
+  parking_db:

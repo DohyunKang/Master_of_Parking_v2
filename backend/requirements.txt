@@ -1,0 +1,18 @@
+# --- Core ---
+Django>=5.0,<5.2
+django-cors-headers>=4.3
+python-dotenv>=1.0
+
+# --- AI / 영상 ---
+numpy>=1.26
+scikit-learn>=1.4
+opencv-python-headless>=4.9      # 그레이스케일 보정 모듈에서 선택적 사용
+
+# --- HTTP (OAuth 토큰 교환) ---
+requests>=2.31
+
+# --- 운영 배포용 ---
+gunicorn>=21.2                    # WSGI 서버
+whitenoise>=6.6                   # 정적파일 서빙
+dj-database-url>=2.1              # DATABASE_URL 파싱
+psycopg2-binary>=2.9              # PostgreSQL 드라이버 (Azure Postgres 사용 시)
